@@ -18,14 +18,7 @@ OpenMusic is a rewrite of the original Python/Tkinter version, built with one go
 - **Crash log**: unexpected errors are written to `crash.log` instead of failing silently
 
 ## Performance
-
-Quick measurements while playing music, compared with the original Python version:
-
-| Version | RAM (avg) | CPU (avg) |
-|---------|-----------|-----------|
-| Rust    | ~7.8 MB   | < 1%      |
-| Python  | ~27.9 MB  | < 1%      |
-
+![graphic](https://i.ibb.co/HTzVcWSh/graphic.png)
 RAM usage is roughly **3.6x lower**. CPU usage is near zero in both versions and the small differences are within measurement noise. These are informal tests on a small number of samples, so your results may vary.
 
 How it stays light:
@@ -50,31 +43,6 @@ How it stays light:
 
 Pressing "previous" after the first 3 seconds of a song restarts it instead of going back.
 
-## Project layout
-
-```
-OpenMusic/
-├── assets/
-│   ├── icon.ico        # executable icon
-│   └── icon.png        # window icon
-├── src/
-│   └── main.rs
-├── ui/
-│   └── main.slint
-├── build.rs
-└── Cargo.toml
-```
-
-At runtime, the executable looks for these folders next to it:
-
-```
-openmusic.exe
-music/            # your songs (or musica/, songs/, canciones/)
-playlists/        # created automatically
-settings.ini      # created automatically (theme)
-crash.log         # only created if something goes wrong
-```
-
 ## Building
 
 Requirements:
@@ -88,21 +56,6 @@ cargo run --release
 
 The optimized executable is produced at `target/release/openmusic.exe`.
 
-### Setting the executable icon
-
-Place `icon.ico` in `assets/`. `build.rs` embeds it using `winresource`, and the window icon is loaded from `assets/icon.png`. If the icon does not update in Explorer after rebuilding, it is Windows' icon cache: rename or move the `.exe`.
-
-## Tech stack
-
-| Purpose | Crate |
-|---------|-------|
-| GUI | [Slint](https://slint.dev) (software renderer) |
-| Audio output and decoding | [rodio](https://github.com/RustAudio/rodio) |
-| M4A decoding | [symphonia](https://github.com/pdeljanov/Symphonia) |
-| Tags and cover art | [lofty](https://github.com/Serial-ATA/lofty-rs) |
-| Image resizing | [image](https://github.com/image-rs/image) |
-| Global media keys | [global-hotkey](https://github.com/tauri-apps/global-hotkey) |
-| Shuffle | [rand](https://github.com/rust-random/rand) |
 
 ## Notes and limitations
 
@@ -113,4 +66,4 @@ Place `icon.ico` in `assets/`. `build.rs` embeds it using `winresource`, and the
 
 ## License
 
-Add your license here.
+MIT
