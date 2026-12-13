@@ -1,0 +1,27 @@
+[package]
+name = "openmusic"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+slint = { version = "1.9", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
+rodio = { version = "0.20", default-features = false, features = ["symphonia-all"] }
+lofty = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rand = "0.8"
+global-hotkey = "0.6"
+symphonia = { version = "0.5", default-features = false, features = ["isomp4", "aac", "alac"] }
+
+[build-dependencies]
+slint-build = "1.9"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# NOTE: no panic = "abort": we need to catch decoder panics.
